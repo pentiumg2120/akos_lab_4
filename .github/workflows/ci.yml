@@ -13,5 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
       - name: Проверить, что readme.md существует и не пуст
         run: test -s readme.md
+      - name: Поиск секретов TruffleHog
+        uses: trufflesecurity/trufflehog@31ce31ee1abbcc7dc8eee5764c17121c3044c8b2 # v3.99.7
+        with:
+          version: '3.99.7'
+          extra_args: --no-verification --results=verified,unknown,unverified,filtered_unverified
